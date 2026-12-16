@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install Wiesticized Solitaire on Windows</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Spectral:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_shared.css">
+</head>
+<body>
+<header class="site">
+  <h1>Wiesticized Solitaire</h1>
+  <span class="sub">A Two-Deck Patience</span>
+  <nav>
+    <a href="./">Home</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="support.html">Support</a>
+  </nav>
+</header>
+
+<main>
+  <h2>Installing on Windows</h2>
+  <p>
+    This is a one-time setup. After it's done, future <code>.msix</code>
+    updates will install with a simple double-click.
+  </p>
+
+  <h3>Downloads</h3>
+  <p>
+    <a class="cta" href="downloads/wiesticized_solitaire.msix">
+      <span class="platform">Windows installer</span>
+      wiesticized_solitaire.msix
+    </a>
+  </p>
+  <p>
+    <a class="cta" href="downloads/wiesticized.cer">
+      <span class="platform">Publisher certificate</span>
+      wiesticized.cer
+    </a>
+  </p>
+
+  <h3>Step 1 — Trust the publisher (one time only)</h3>
+  <ol>
+    <li>Save <code>wiesticized.cer</code> somewhere you can find it.</li>
+    <li><strong>Right-click</strong> the file and choose <strong>Install Certificate</strong>.</li>
+    <li>In the wizard:
+      <ul>
+        <li>Choose <strong>Local Machine</strong> (not Current User). Click <strong>Next</strong>.</li>
+        <li>Windows will show a UAC prompt — click <strong>Yes</strong>.</li>
+        <li>Choose <strong>Place all certificates in the following store</strong> → click <strong>Browse&hellip;</strong> → select <strong>Trusted People</strong> → click <strong>OK</strong>.</li>
+        <li>Click <strong>Next</strong>, then <strong>Finish</strong>.</li>
+      </ul>
+    </li>
+    <li>You should see "The import was successful."</li>
+  </ol>
+
+  <em class="note">
+    What this does: the <code>.cer</code> file contains only the public half
+    of the signing key. It can't sign anything itself — it just tells
+    Windows "I trust this publisher's signature." Without it, Windows would
+    refuse to install the <code>.msix</code> because MSIX bundles must be
+    signed by a trusted publisher.
+  </em>
+
+  <h3>Step 2 — Install the game</h3>
+  <ol>
+    <li><strong>Double-click</strong> <code>wiesticized_solitaire.msix</code>.</li>
+    <li>Click <strong>Install</strong> in the dialog.</li>
+    <li>The game appears in your Start Menu under "Wiesticized Solitaire."</li>
+  </ol>
+  <p>
+    To uninstall later, use Windows Settings → Apps → Wiesticized Solitaire
+    → Uninstall, just like any other app.
+  </p>
+
+  <h3>Future updates</h3>
+  <p>
+    When a new <code>.msix</code> is posted here, you don't need to repeat
+    Step 1. Just download and double-click the new file — it'll replace
+    the old version in place, preserving your statistics and profiles.
+  </p>
+
+  <h3>Troubleshooting</h3>
+  <ul>
+    <li><strong>"This app package's publisher certificate could not be verified."</strong> Step 1 didn't take. Try again, making sure you chose <strong>Local Machine</strong> and the <strong>Trusted People</strong> store specifically.</li>
+    <li><strong>SmartScreen warning.</strong> Shouldn't happen with the cert installed. If it does, redo Step 1.</li>
+    <li><strong>Won't install at all.</strong> Windows 10 1809 (October 2018) or newer is required for sideloaded MSIX. Most current Windows machines are fine.</li>
+  </ul>
+
+  <p>
+    Questions or issues:
+    <a href="mailto:cameron.linthicum+wiesticized@gmail.com">cameron.linthicum+wiesticized@gmail.com</a>.
+  </p>
+</main>
+
+<footer class="site">
+  <p>&copy; 2026 Wiesticized. &nbsp;·&nbsp;
+     <a href="privacy.html">Privacy</a> &nbsp;·&nbsp;
+     <a href="support.html">Support</a></p>
+</footer>
+</body>
+</html>
